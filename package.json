@@ -1,0 +1,20 @@
+{
+  "name": "@rajan-kush/tokenizer",
+  "version": "1.0.0",
+  "description": "A Simple Byte-Pair Encoding (BPE) tokenizer built from scratch.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rajan-kush/bpe-tokenizer-js.git"
+  },
+  "author": "Rajan Kumar",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Rajan-kush/bpe-tokenizer-js/issues"
+  },
+  "homepage": "https://github.com/Rajan-kush/bpe-tokenizer-js#readme"
+}

@@ -1,0 +1,432 @@
+Tokenization is the foundational first step in the pipeline of modern Natural Language Processing (NLP). At its core, it is the process of breaking down a stream of raw text into smaller, manageable pieces called tokens. These tokens can be thought of as the digital equivalent of words, syllables, or even individual characters that a machine learning model can understand. Without effective tokenization, a model sees text as just a long, meaningless string of bytes.
+
+Historically, the simplest method was whitespace tokenization, which involved splitting text by spaces. For a sentence like "The quick brown fox jumps," this works perfectly, yielding the tokens: "The", "quick", "brown", "fox", "jumps". However, this approach quickly fails with more complex language. How should it handle "ice cream" or "San Francisco"? Is "don't" one token or two ("do" and "n't")? Punctuation also poses a challenge. The token "fox." includes a period, making it different from the token "fox" without one. This leads to a massive vocabulary size and fails to capture the relationship between word forms.
+
+To solve these issues, more advanced subword tokenization algorithms were developed. Byte-Pair Encoding (BPE), the very algorithm you are building, is a pioneering technique in this space. BPE starts with a vocabulary of individual characters and iteratively counts the most frequent adjacent pair of tokens, merging them into a single new token. For example, it might first merge 'e' and 'r' into 'er', and later merge 't' and 'h' into 'th'. Eventually, it might merge 'th' and 'e' into 'the'. This process allows the model to represent common words as a single token while breaking down rare or unknown words into known subword pieces. For instance, the unknown word "tokenization" could be broken down into "token", "iz", and "ation".
+
+This subword strategy, also seen in algorithms like WordPiece (used by BERT) and SentencePiece (used by many Google models), is incredibly powerful. It keeps the vocabulary size manageable, typically between 30,000 and 50,000 tokens for large language models (LLMs). Most importantly, it nearly eliminates the "out-of-vocabulary" problem, enabling models to process any text thrown at them. The choice of tokenizer and its vocabulary size is a critical hyperparameter that directly impacts a model's performance, speed, and memory requirements. Therefore, understanding and building a tokenizer is a fundamental skill for anyone diving into the world of NLP in 2025.
+# Modern JavaScript Frameworks: A 2025 Overview
+
+Welcome to our guide on modern web development. The ecosystem is constantly evolving, with frameworks like React, Svelte, and Vue leading the charge. A key aspect is component-based architecture, which promotes reusability.
+
+Consider this simple JavaScript code snippet for fetching user data:
+
+const fetchUser = async (userId) => {
+  const response = await fetch(`https://api.example.com/v2/users/${userId}`);
+  if (!response.ok || response.status !== 200) {
+    throw new Error('API Error: Failed to fetch user!');
+  }
+  const data = await response.json();
+  // Let's assume the data structure is { id, name, profile: { email } }
+  const { name, profile } = data;
+  return { name, email: profile.email };
+};
+
+## File Paths & Markdown
+When working with local files, you'll often see paths like `./src/utils/helpers.js`. It's important that a tokenizer can handle the dot (.), slash (/), and underscore (_) characters correctly. In markdown, you use `*` for lists or emphasis, and backticks (` `) for inline `code`. The at-symbol (@) is common, e.g., `@latest` version.
+**FOR IMMEDIATE RELEASE: Ranchi Tech Innovations Q3 Earnings**
+
+RANCHI, August 12, 2025 – Ranchi Tech Innovations (RTI) today announced record-breaking third-quarter financial results. The company reported a net revenue of ₹450 Crore ($54 Million), a staggering 22% increase year-over-year.
+
+The company's flagship product, 'ConnectSphere', saw user engagement grow by over 2.5 million active users, with an average session duration of ~45 minutes. RTI's stock (RTI_IN) surged by +8.5% in after-hours trading to ₹3,215.50 per share.
+
+"Our strategic partnership with Global Data & Analytics (GD&A) has been instrumental," said CEO Priya Sharma. "Our projected Q4 revenue is expected to exceed ₹500 Cr. We're offering a special dividend of ₹12 per share. All rights reserved © 2025. For queries, contact legal@rti-india.com."
+
+The numbers speak for themselves:
+- Growth: 22%
+- User increase: >2,500,000
+- Stock gain: +8.5%
+- Dividend: ₹12/share
+User @dev_diaries posts:
+Just finished building my first BPE tokenizer from scratch! It's way more complex than I thought... So many edge cases! #CodeNewbie #100DaysOfCode #NLP
+
+---> Reply from @ml_guru:
+Great job! That's a huge step. Did you handle unicode characters & emojis properly? My first attempt broke with things like 🚀 or 🔥. You can check out my repo at github.com/ml_guru/tokenizer-examples for some ideas. Good luck! :)
+
+---> Reply from @random_user_123:
+Wait what is a tokenizer??? Is it like a parser?? I'm so confused O_o Can someone explain it in simple terms? #askdev
+
+---> Reply from @dev_diaries:
+@random_user_123 Think of it as teaching a computer to read words & sub-words instead of just individual letters. It groups 't' + 'h' + 'e' -> 'the'. It's foundational for AI like ChatGPT!
+The dataset is built as part of the Structured Contents initiative and based on the Wikimedia Enterprise html snapshots. It is an early beta release to improve transparency in the development process and request feedback. This first version includes pre-parsed Wikipedia abstracts, short descriptions, main images links, infoboxes and article sections, excluding non-prose sections (e.g. references). More elements (such as lists and tables) may be added over time. For updates follow the project’s blog and our Mediawiki Quarterly software updates on MediaWiki.
+As this is an early beta release, we highly value your feedback to help us refine and improve this dataset. Please share your thoughts, suggestions, and any issues you encounter either on the discussion page of Wikimedia Enterprise’s homepage on Meta wiki, or on the discussion page for this dataset here on Kaggle.
+
+The contents of this dataset of Wikipedia articles is collectively written and curated by a global volunteer community. All original textual content is licensed under the GNU Free Documentation License (GFDL) and the Creative Commons Attribution-Share-Alike 4.0 License. Some text may be available only under the Creative Commons license; see the Wikimedia Terms of Use for details. Text written by some authors may be released under additional licenses or into the public domain.
+
+The dataset in its structured form is generally helpful for a wide variety of tasks, including all phases of model development, from pre-training to alignment, fine-tuning, updating/RAG as well as testing/benchmarking.
+We would love to hear more about your use cases.
+This dataset has been created as part of the larger Structured Contents initiative at Wikimedia Enterprise with the aim of making Wikimedia data more machine readable. These efforts are both focused on pre-parsing Wikipedia snippets as well as connecting the different projects closer together.
+Even if Wikipedia is very structured to the human eye, it is a non-trivial task to extract the knowledge lying within in a machine readable manner. Projects, languages, domains all have their own specific community experts and way of structuring data, bolstered by various templates and best practices. A specific example we’ve addressed in this release is article infoboxes. Infoboxes are panels that commonly appear in the top right corner of a Wikipedia article and summarize key facts and statistics of the article’s subject. The editorial community works hard to keep infoboxes populated with the article’s most pertinent and current metadata, and we’d like to lower the barrier of entry significantly so that this data is also accessible at scale without the need for bespoke parsing systems.
+
+We also include the link to the Wikidata Q Identifier (corresponding Wikidata entity), and the link to (main and infobox) images to facilitate easier access to additional information on the specific topics.
+
+You will also find Credibility Signals fields included. These can help you decide when, how, and why to use what is in the dataset. These fields mirror the over 20 years of editorial policies created and kept by the Wikipedia editing communities, taking publicly available information and structuring it. Like with article structures, because this information is not centralized (neither on a single project nor across them), it is hard to access. Credibility signals shine a light on that blind spot. You will find most of these signals under the ‘version’ object, but other objects like ‘protection’ and ‘watchers_count’ offer similar insight.
+
+This is an early beta release of pre-parsed Wikipedia articles in bulk, as a means to improve transparency in the development process and gather insights of current use cases to follow where the AI community needs us most; as well as feedback points, to develop this further through collaboration. There will be limitations (see ‘known limitations’ section below), but in line with our values, we believe it is better to share early, often, and respond to feedback.
+
+You can also test out more languages on an article by article basis through our beta Structured Contents On-demand endpoint with a free account.
+
+Attribution is core to the sustainability of the Wikimedia projects. It is what drives new editors and donors to Wikipedia. With consistent attribution, this cycle of content creation and reuse ensures encyclopedic content of high-quality, reliability, and verifiability will continue being written on Wikipedia and ultimately remain available for reuse via datasets such as these.
+
+As such, we require all users of this dataset to conform to our expectations for proper attribution. Detailed attribution requirements for use of this dataset are outlined below.
+
+Beyond attribution, there are many ways of contributing to and supporting the Wikimedia movement. and various other ways of supporting and participating in the Wikimedia movement below. To discuss your specific circumstances please contact Nicholas Perry from the Wikimedia Foundation technical partnerships team at nperry@wikimedia.org. You can also contact us on either the discussion page of Wikimedia Enterprise’s homepage on Meta wiki, or on the discussion page for this dataset on Kaggle.
+Let me be honest—complaining comes easy, especially when life gets hard. We tell ourselves we’re just venting, but often it’s simply a way to dress up our frustration. Here’s what I’ve learned: complaining and God’s strength can’t occupy the same space in your soul at the same time. When we fixate on our hardships, our hearts drift from the true source of strength.
+You might be wondering, “If God’s strength is promised, why don’t I always feel it?” Here’s the hard truth: God’s promises are available to us, but they aren’t automatic. Receiving His strength isn’t like a divine download that just happens while we’re on autopilot. There’s a part we play in accessing what God has already made available.
+If you could choose one daily habit that would transform the direction of your life, what would it be? Psalm 1 offers a surprising answer: meditate on God’s Word, day and night. In a world obsessed with quick fixes and instant results, this ancient wisdom invites us into a deeper, slower rhythm—one that roots us like a tree by streams of water, making us unshakeable and fruitful in every season.
+describes the “happy” person as one whose “delight is in the instruction of the Lord, and on his instruction he meditates day and night.” The Hebrew word for “meditate” here isn’t about emptying your mind, but about filling it—chewing on God’s words, letting them shape your thoughts, desires, and actions. It’s not a legalistic box to check, but a way of life that leads to true happiness and resilience. Our delight is what we meditate and feed on! If you are hearing this and that’s not you today—you don’t delight in God’s word. That’s okay! Where you are today does not have to be where you are tomorrow! That’s gospel! That’s good news! Treat this like an experiment.
+In our experiments, we were able to reduce the scale of training data needed from 100,000 to under 500 training examples, while increasing model alignment with human experts by up to 65%. Production systems using larger models have seen even greater reductions in data scale, using up to four orders of magnitude less data while maintaining or improving quality.
+We compared each of these four baseline conditions against the corresponding curated condition in which each model (Nano-1 and Nano-2) is fine-tuned over multiple rounds using the curation process described above. At each iteration, we selected our curated set of examples and used them for model evaluation and fine-tuning, as described above. All models plateaued before reaching parity with the experts’ internal alignment, so we stopped at 6 iterations (~400 fine-tuning and ~250 evaluation samples) for the lower complexity task and 5 iterations (~250 fine-tuning and ~150 evaluation samples) for the higher complexity task. (Note that the lower complexity task had a larger variety of examples, which may account for the longer time needed to converge.) Both data sets had a final class balance of ~40% positive examples.
+
+The table below provides an overview of the scale and quality of the data used in each condition. Experts reached an average pairwise Cohen’s Kappa of .81 (on the lower complexity task) and .78 (on the higher complexity task) through the curation process. We consider these the ceiling for model performance. To assess the quality of our crowdsourced data, we calculated Kappa alignment between crowdsourced annotations and experts based on our full curated set, which was .59 (lower complexity) and .41 (higher complexity).
+Besides explaining JavaScript, I also will introduce the basic principles of
+programming. Programming, it turns out, is hard. The fundamental rules are
+typically simple and clear. But programs built on top of these rules tend to
+become complex enough to introduce their own rules and complexity. You’re
+building your own maze, in a way, and you might just get lost in it.
+There will be times when reading this book feels terribly frustrating. If you
+are new to programming, there will be a lot of new material to digest. Much of
+this material will then be combined in ways that require you to make additional
+connections.
+It is up to you to make the necessary effort. When you are struggling to
+follow the book, do not jump to any conclusions about your own capabilities.
+You are fine—you just need to keep at it. Take a break, reread some material,
+and always make sure you read and understand the example programs and
+exercises. Learning is hard work, but everything you learn is yours and will
+make subsequent learning easier.
+The computer programmer is a creator of universes for which he [sic]
+alone is responsible. Universes of virtually unlimited complexity
+can be created in the form of computer programs.
+separate parts tend to be involved, and to make the whole thing tick, we have
+to consider the ways in which these parts interconnect and contribute to the
+operation of the whole.
+A computer is a machine built to act as a host for these immaterial machines.
+Computers themselves can do only stupidly straightforward things. The reason
+they are so useful is that they do these things at an incredibly high speed. A
+program can ingeniously combine an enormous number of these simple actions
+in order to do very complicated things.
+To some of us, writing computer programs is a fascinating game. A program
+is a building of thought. It is costless to build, it is weightless, and it grows
+easily under our typing hands.
+But without care, a program’s size and complexity will grow out of control,
+confusing even the person who created it. Keeping programs under control is
+the main problem of programming. When a program works, it is beautiful. The
+art of programming is the skill of controlling complexity. The great program
+is subdued—made simple in its complexity.
+Many programmers believe that this complexity is best managed by using
+only a small set of well-understood techniques in their programs. They have
+composed strict rules (“best practices”) prescribing the form programs should
+have, and the more zealous among them will consider those who go outside of
+this safe little zone to be bad programmers.
+What hostility to the richness of programming—to try to reduce it to something
+straightforward and predictable, to place a taboo on all the weird and
+beautiful programs! The landscape of programming techniques is enormous,
+fascinating in its diversity, and still largely unexplored. It is certainly dangerous
+going, luring the inexperienced programmer into all kinds of confusion, but
+that only means you should proceed with caution and keep your wits about
+you. As you learn there will always be new challenges and new territory to
+explore. Programmers who refuse to keep exploring will stagnate, forget their
+joy, and get bored with their craft.
+Why language matters
+In the beginning, at the birth of computing, there were no programming languages.
+Programs looked something like this:
+John Galt was among the most popular and prolific Scottish writers
+of the nineteenth century. He wrote in a panoply of forms and genres
+about a great variety of topics and settings, drawing on his experiences
+of living, working, and travelling in Scotland and England, in Europe
+and the Mediterranean, and in North America. Yet only a fraction of
+his many works have been reprinted since their original publication.
+In 1841–43 Galt’s most important publisher, Blackwood, reprinted
+seven of his novels in volumes 1, 2, 4, and 6 of the Blackwood’s Standard
+Novels series. In 1895, the Blackwood firm republished these novels,
+with one change to the selection, as the eight-volume Works of John
+Galt; this collection was reissued in 1936, again with one additional
+novel. Modern annotated editions of some individual works have
+appeared since then. However, the Edinburgh Edition of the Works of
+John Galt presents for the first time a much fuller range of Galt’s fiction
+in authoritative texts, together with materials that add to an appreciation of his historical surroundings and his cultural heritage. Each
+volume includes an introduction that places Galt’s work in the context of history, genre, and the print culture of the period; annotations
+that explain specialized vocabulary as well as historical, geographical,
+literary, cultural, and philosophical allusions; and other features such
+as a glossary of Scots words and expressions, maps, and excerpts that
+illuminate Galt’s sources and his contemporary reception.
+Galt wrote and published his work quickly, sending portions of
+manuscript to the printer to be set in type as soon as he finished them;
+he and his publisher would frequently correct proofs of part of a text
+while he continued writing the remainder. Although he was usually
+busy with several projects at once, his correspondence documents his
+involvement in all stages of the publication process and shows that he
+undertook proof-corrections himself, except in cases where he developed especially close working relationships with a publisher or fellow
+writer and allowed that person editorial control. However, with few
+exceptions, no manuscripts or proofs of Galt’s published fiction have
+survived. For many of his works, only a single edition appeared during 
+his lifetime. Sometimes there were one or more further editions, lightly
+revised and corrected; in other cases, the text was originally published
+in a periodical and then revised for publication in book form. As a
+general editorial principle, subject to adaptation based on research
+by the editors and the particular publishing history of each text, the
+present edition adopts as the copy-text the latest version in which
+Galt is known to have had a hand. In the case of texts first published
+in periodicals and later revised by Galt to appear as a book, the book
+publication is preferred as the copy-text. Each volume of the present
+edition includes the editor’s account of the composition and publication history of Galt’s text, with reference to extant versions in the form
+of periodical publications, multiple book editions, and manuscript
+materials. All editorial emendations to the copy-text are recorded in a
+list of emendations at the end of the volume. The Edinburgh Edition of
+the Works of John Galt presents Galt’s fiction accurately as it appeared
+during his lifetime, reflecting his intentions to the extent that they can
+be ascertained.
+Galt’s work was thoroughly interwoven with the publishing practices and reading habits of his age. He wrote for currently popular
+publication venues such as monthly magazines and literary annuals;
+he acquiesced to the expected format of the three-volume novel, but
+also attempted to popularize alternative forms such as single-volume
+novels and shorter fiction. His works therefore present a revealing
+picture of the literary marketplace during the second and third
+decades of the nineteenth century. The Edinburgh Edition of the Works
+of John Galt highlights these insights through the editors’ contextualizing notes on early-nineteenth-century print culture and through
+the presentation of Galt’s texts on the page. With respect to page
+layout, font, punctuation, and many other details, this edition seeks
+to replicate the look of Galt’s original editions while providing an
+enjoyable reading experience for modern readers. The editors hope
+that the results will make Galt’s clever, insightful, multifaceted, often
+innovative fiction accessible to a wide range of readers and researchers,
+and reaffirm Galt’s importance within literary history
+Galt collaborated to start a monthly series of fiction aimed at private
+purchasers as well as circulating libraries. This series of “superior new
+Novels and Novellettes” was first announced in the October 1819 issue
+of Phillips’ Monthly Magazine; it was to consist partly of “translations
+from the French, Italian, German, Spanish, and oriental languages”
+and partly of original works for which “some of the first writers of
+the day have pledged their co-operation.”1
+ Over the next five months,
+it was advertised in the Monthly Magazine as a “Periodical Series of
+Original Novels, Romances, and Tales,” “Novelties for Novel Readers,”
+and “Classical New Novels.”2
+ Besides the eminence of the writers
+and the quality of the translations, a particular selling point was to be
+the reliable and relatively affordable price of six shillings per volume,
+regardless of the volume’s length. The series was published under
+two interchangeable titles, The Periodical Novelist and The Circulating
+Library, both of which suggest an attempt to capitalize on contemporary reading habits. The “Advertisement to the Series” that was printed
+at the beginning of volume 1 – that is, Galt’s Glenfell – is quite explicit
+about the intention to woo circulating libraries as well as private purchasers by providing a commodity that is available at a “cheap rate,” yet
+counts as “a monthly luxury above all price” (2–3).3
+The advertisement also intimates that the series will allow for quick
+publication (“an early view”) of work by new authors (“literary
+amateurs”), and that it will be a venue for tales that “would probably
+have been rejected by the modern publishers of Novels, on account
+of their brevity” (2–3). This attempt to create an alternative outlet for
+publication hints at Galt’s collaboration in the series from the beginning, since it resembles other projects he had previously undertaken.
+Some six years earlier, Galt pitched a similar monthly series of dramas 
+Galt’s two anonymously published contributions to the series are
+nevertheless remarkable, each in its own way. The first one appeared
+on 15 January 1820 as a duodecimo volume of 328 pages with a threepart title: Glenfell; or, Macdonalds and Campbells. An Edinburgh Tale of
+the Nineteenth Century. Although long forgotten, this delightful story
+is key to an understanding of Galt’s development as a writer because
+it is his first publication in the style that soon after made him famous:
+the humorous, socially and historically insightful tale of Scottish life.
+Both of Glenfell’s subtitles are significant for locating the book
+within historical and literary contexts. The subtitle Macdonalds
+and Campbells simultaneously raises and defuses expectations of a
+dramatic historical plot that might have centered on centuries-old
+feuds between the Macdonald and Campbell clans, evoking unresolved tensions within Highland society that Galt’s Scottish readers
+would have associated with the 1692 Massacre of Glencoe. But, with its
+omission of definite articles, the phrase “Macdonalds and Campbells”
+(rather than “the Macdonalds and the Campbells”) carries somewhat
+different connotations, hinting instead at the confusion of names and
+identities that underlies the novel’s comic plot. The action of Glenfell
+plays itself out among several Macdonalds and several Campbells
+residing comfortably in the small compass of Edinburgh’s New Town,
+which had just completed building at the time the novel appeared and
+was attracting Highland families to the city in increasing numbers.
+Although Galt’s family came from lowland Ayrshire, he had Highland 
+connections, especially at this point in his career. Due to his work
+with the Caledonian Asylum, a charitable organization for orphaned
+Scottish children, he had been involved with the Highland Society
+of London since 1814; in 1818, he became a Director of the Highland
+Society in Greenock, a town that already had a significant Highland
+population when Galt was growing up there during the 1790s. Later,
+in his memoirs, he mentions the Gaelic associations of the Galt name
+and his own possible ancestry in the Highlands of Perthshire.5
+ While
+the disruption and depopulation of Highland communities from the
+mid-eighteenth century onward forms a larger historical backdrop to
+the novel, the action of Glenfell confines itself to a small, domestic scale.
+Its sphere is that of professional and fashionable life; its characters
+range from members of the middle class such as the businessman Mr.
+Ruart to hereditary nobility such as the Laird of Glenfell who, while
+he has taken up the practice of law in Edinburgh, remains a clan chief.
+Most importantly, it is about the ways these classes have begun to
+intermingle – in the friendship of Glenfell and Ruart, who are former
+schoolmates, in intermarriages between classes and clans, and in the
+relocation of Highlanders to Edinburgh and Glasgow. By focusing on
+social interactions among Macdonalds, Campbells, and other Highland families in these rapidly changing communities, Galt anticipates
+the perspective his fiction would take vis-à-vis larger historical movements in Annals of the Parish and other novels of the following years.
+Glenfell’s second subtitle, An Edinburgh Tale of the Nineteenth
+Century, also evokes and undercuts expectations. It gestures toward
+the genre of the historical novel that Walter Scott had popularized
+six years earlier; but instead of offering a tale of eighteenth-century
+adventure in the manner of Scott’s Waverley (1814), Galt locates his
+characters in a nineteenth-century social world more akin to those
+of Maria Edgeworth and Jane Austen. All the events of Glenfell occur
+on a restrained domestic scale, beginning with a misdelivered issue of
+the Edinburgh Review, climaxing with a bankruptcy negotiation, and
+ending with the marriages of Macdonalds and Campbells and Glenfell
+himself. Urban geography plays an important part throughout Glenfell.
+In 1820, Edinburgh’s New Town was brand new; the residential district
+built by architects Robert Adam and Robert Reid based on the plans
+laid out by James Craig in the 1760s had just been completed. The
+handsome architecture designed around a symmetrical grid of roads, 
+squares, and crescents provides the main stage for the characters’
+movements in Glenfell. By introducing a subplot about the Glasgow
+merchant Mr. Ruart into the story, Galt also depicts the relationship
+between professional Edinburgh and mercantile Glasgow as he has
+characters travel from one city to the other along ever-accelerating
+stagecoach routes.
+Galt’s experience as a dramatist is clearly evident in Glenfell. He
+based the novel on “Auld Reekie; or, a Mistake in Edinburgh,” a play
+he had written sometime during the preceding decade but only published much later in volume 3 of his Literary Life, and Miscellanies (1834).
+More specifically, Glenfell’s plot resembles French comédie d’intrigue in
+the use of mistaken identities, the predominance of dialogue, and an
+approximate unity of time. The events take place over a very few days,
+and the scene shifts back and forth between simultaneous goings-on in
+Edinburgh and Glasgow. There are frequent quotations from and allusions to Shakespeare, which Galt uses to parallel the domestic drama
+of Glenfell with Shakespearean comedies of mistaken identity and
+hyperbolically juxtapose it with tragedy.6
+ All thirty-five chapters begin
+with epigraphs that are drawn from thirteen different Shakespearean
+plays and from a wide variety of eighteenth-century British literature.
+These epigraphs embed Galt’s modest tale within an elaborate, if ironic,
+literary heritage.
+Galt’s recent, busy months of writing educational texts for
+Phillips and Souter also influenced the composition of Glenfell. As misidentifications of Macdonalds and Campbells proliferate throughout
+the novel, Galt allows his reader to fall into some of these misunderstandings along with the characters in order to instill a lesson about
+reading attentively. Not until chapter 5 does the omniscient narrator
+clear up some of the initial confusion with a pedantic aside: “Here
+it becomes necessary to apprise the reader that in our Northern
+Comedy of Errors there are two Macdonalds as well as two Miss
+Campbells” (20). Further misunderstandings are stirred up, however,
+by the novel’s title character – the young, rich, handsome, poetically
+inclined lawyer Glenfell, whose impulsive actions and fondness for
+making rhetorical arguments that he doesn’t actually believe cause
+near-catastrophic mistakes. The educative theme shows up again in
+Glenfell’s character development: he is taught by the emotional whirlwind of the novel’s events to amend his eccentric, devil’s-advocate
+demeanour and become a “proselyte to propriety” (117).
+The story’s happy ending involves a deus ex machina in the person
+of rich Mr. Grant, yet another Campbell relative who has just returned
+to Scotland after thirty-five years in colonial Upper Canada. The
+colonial motif aligns with Galt’s evolving business interests. Although
+his first voyage to Canada was still a few years away, he had learned
+enough detail about the country from an emigrant relative to publish
+a “Statistical Account of Upper Canada” in the Philosophical Magazine
+in 1807, and Canada would become a central focus of his own business
+affairs by the end of 1820, when he was appointed agent for Canadian
+claimants seeking compensation from the British government. But in
+addition to the fortuitous return of Mr. Grant, what makes the novel’s
+resolution possible is the common sense shown by the protagonists.
+Nineteenth-century Macdonalds and Campbells settle their differences according to social conventions and commercial negotiations
+rather than violence and retribution. The long-absent Highlander
+Mr. Grant ironically calls attention to this change in morés when he
+reflects:
+I am a little sorry that we have been so easily reconciled, for
+I do not much like this modern moderation of feeling, this
+debating about the equity of things. I know not why a man
+whose race and line have for ages withstood the changes
+of time and chance, should, for the sake of mahogany
+chairs, plated ware, and cut glass, measure his manners by
+those of the temporary traffickers in cotton bags and sugar
+hogsheads. (106)
+Glenfell turns the historical romance that its title might have heralded
+into the irony of the everyday. The novel climaxes not with a battle, but
+with a bankruptcy hearing; its triumphal celebration is a dinner party
+enlivened by satire and a dose of slapstick comedy.
+Glenfell is thus of significant interest as Galt’s first published
+Scottish novel and the first example of his distinctive approach to
+depicting the social history of his country. More specifically, Glenfell
+introduces names and scenes that he would develop further in the
+popular novels that followed. The second cousin of Mrs. Campbell
+Ardmore, Reverend Mr. Belwhidder (or Bellwhidder), would lend
+his name to Reverend Micah Balwhidder, the narrator-protagonist of 
+Annals of the Parish (1821). In Glenfell, a key item of Mrs. Campbell
+Ardmore’s banquet finery is borrowed from the Belwhidders, and the
+Reverend nearly comes into view when he performs the double marriage ceremony at the end of the novel. Galt also reprised the entire
+scene of Mrs. Campbell Ardmore’s autumn banquet, where she puts
+on a masterful show of gentility and generosity while shrewdly borrowing and wheedling supplies in order to assemble the meal at the
+least possible cost to herself, in a tale he published three years later, The
+Gathering of the West (1823). Ruth Aldrich, one of the very few critics
+to have commented on Glenfell, notes the general significance of the
+novel as the first published example of motifs that recur throughout
+Galt’s Scottish fiction, including the selective use of Scots language
+and the depiction of strong female characters.7
+Nevertheless, Glenfell was not only forgotten but entirely lost from
+sight soon after its anonymous publication. A review in the Literary
+Chronicle and Weekly Review was lukewarm, describing Glenfell as “a
+tale neither destitute of interest, nor possessing any extraordinary
+degree of merit.” Still, the review continues, Glenfell is sufficiently “well
+written” to be a good advertisement for the Circulating Library series,
+which, the reviewer predicts, “will soon rank with the most popular
+periodical productions.”8 A French translation entitled Glenfell, ou les
+MacDonalds et les Campbells: Histoire Écossaise du 19e
+ Siècle appeared
+in Paris in 1823, published together with a translation of Maria Edgeworth’s 1804 tale “Murad the Unlucky.” In a preface, the anonymous
+translator identifies the author of Glenfell as “a true Englishman” (un
+veritable Anglais), noting nevertheless that the interest of the novel
+for French readers lies in its Scottish setting, since “a justly celebrated
+author” (that is, Walter Scott) has recently brought so much attention
+to Scotland.9
+ The translator, who seems to assume that Glenfell is by a
+male author but not to know that the author is Galt, notes that a man’s
+perspective on contemporary manners is especially valuable at a time
+when so many novels are written by women.
+Glenfell was never republished, and by the time Galt wrote his memoirs in 1834 he remembered having written it only when reminded by a
+friend – although he immediately recalled, too, that it “was supposed 
+Glenfell, volume 1 of the Periodical Novelist or Circulating Library series,
+appeared simultaneously with volume 2, an anonymous translation
+of the recent French novel Petrarch and Laura by Madame de Genlis.
+The third book in the series, published on 15 February 1820, seemed
+to offer readers further translations of European fiction. According
+to its title page, this duodecimo volume of 294 pages contained two
+tales: Andrew of Padua, the Improvisatore: A Tale from the Italian of the
+Abbate Furbo and The Vindictive Father, or Lorenzo and Claudia, from
+the Spanish of Leandra of Valladerras. The provenance of the second
+tale is somewhat obscured by the idiosyncratic phrasing and spelling
+of the Spanish title and name, but The Vindictive Father is, in fact,
+translated from “Claudia y Don Lorenzo,” one of several inset stories
+in the nine-volume novel La Leandra written by Antonio Valladares de
+Sotomayor and published in Madrid between 1797 and 1807. It is quite
+possible that this translation was done by Galt, who amused himself
+with speed-translation exercises during his travels in the Mediterranean from 1809 to 1811; in his Literary Life, he records that during a
+second trip to Gibraltar in 1812–13 he worked on his Spanish and read
+in the town libraries
+thing is actually a hoax. Andrew of Padua participates in the fakery so
+often found in writings of the Romantic era, including gothic novels
+that purport to be based on found manuscripts and fictional editors
+who pretend to confer historical authenticity. Andrew of Padua is
+the first publication in which Galt hoaxed readers to such an extent,
+although he would soon join the contributors to Blackwood’s Edinburgh Magazine who excelled at this practice; he would use similar
+devices in The Ayrshire Legatees (1820–21) and, at least glancingly, in
+The Omen.
+But the specialized form of tale-spinning that Galt draws on in
+Andrew of Padua – the figure of the Italian improvvisatore – derives
+directly from his travels in the Mediterranean between 1809 and 1811.
+The germ of Andrew of Padua, the Improvisatore can be found in Voyages
+and Travels, the travel account that Galt published in 1812 after his
+return to Britain. A brief section entitled “An Improvisatore” recounts
+his meeting with an unnamed individual in Sicily who vaunts his own
+services as a tour guide, claiming to be “the best improvisatore in all
+Palermo.” As in Andrew of Padua, the narrator invites the improvvisatore to visit him at his lodgings, only to have his landlord advise him
+to avoid this character at all costs: “‘Oh my God!’ cried he, ‘that is
+one grand Furbo … When he come again, you tell him to go to hell’.”12
+The character of Andrew of Padua is an amalgam of the “grand Furbo”
+of an improvvisatore whom Galt himself encountered in Palermo, and
+a more sympathetic improvising performer who appears in another
+early publication of Galt’s: the biography of American painter Ben­jamin West, a significant part of which is devoted to West’s trip to
+Italy in 1759–60. While in a coffee-house in Rome, West encounters
+“the most celebrated Improvisatore in all Italy.” This improvvisatore
+is described as “a venerable old man, with a guitar” who goes by the
+name of “Homer” (the same epithet claimed by Andrew of Padua)
+and extemporizes an impressive ode on the theme of “an American
+come to study the fine arts in Rome” – that is to say, on Benjamin
+West himself.13 The episode of West’s encounter with the Roman
+improvvisatore called Homer in 1760 makes it possible to take at face
+value the few chronological markers in Andrew of Padua: the translator’s opening remark that “about sixty years ago” there was “a very

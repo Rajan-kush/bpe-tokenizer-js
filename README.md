@@ -23,5 +23,5 @@ It was built from scratch to demonstrate the core concepts behind the tokenizati
 Install the package from NPM using your favorite package manager.
 
 ```bash
-npm install @rajan-kush/tokenizer
+npm install @rajan_kush/tokenizer
 ```
